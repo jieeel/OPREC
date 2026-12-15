@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cek Hasil Seleksi Panitia Campus Expo 2026</title>
+<meta name="claude:search" content="Halaman hitam putih untuk pendaftar panitia Campus Expo 2026 mengecek hasil seleksi. Peserta mengisi nama dan email, lalu hasil diketik di layar dengan latar hujan matriks dan grain film. Menampilkan divisi, batas konfirmasi, ucapan selamat, pembuat ID card, tautan grup WhatsApp, plus slide info penting. Mirip layar terminal retro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#000;--fg:#fff;--grey:#8c8c8c;--dark:#111;--line:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#000;color:var(--fg);font:15px/1.6 "Courier New",ui-monospace,Menlo,monospace;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.fat{font-family:"Arial Black","Segoe UI Black",Impact,"Helvetica Neue",Arial,sans-serif;font-weight:900}
+#rain,#grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#rain{opacity:.5;z-index:0}
+#grain{opacity:.16;image-rendering:pixelated;mix-blend-mode:screen}
+.wrap{position:relative;z-index:2;width:100%;max-width:460px}
+h1{font-size:clamp(34px,10vw,52px);line-height:.95;margin:0 0 10px;letter-spacing:-.02em;text-transform:uppercase}
+.sub{color:var(--grey);margin:0 0 20px}
+.panel{background:rgba(0,0,0,.86);border:2px solid var(--line);padding:20px}
+label{display:block;margin:0 0 6px;color:var(--grey)}
+input{width:100%;font:16px "Courier New",monospace;padding:12px;border:2px solid var(--line);border-radius:0;background:#000;color:var(--fg);margin-bottom:16px}
+input::placeholder{color:#555}
+input:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button{font:900 16px "Arial Black","Segoe UI Black",Impact,Arial,sans-serif;text-transform:uppercase;border:2px solid #fff;border-radius:0;padding:13px 18px;cursor:pointer;background:#fff;color:#000}
+button.ghost{background:#000;color:#fff}
+button.w{width:100%}
+button:hover{background:#000;color:#fff}button.ghost:hover{background:#fff;color:#000}
+.hide{display:none}
+.res{margin-top:18px;min-height:0}
+.cur{display:inline-block;width:.6em;height:1.1em;background:#fff;vertical-align:-.15em;animation:bl .9s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.lbl{color:var(--grey);margin:14px 0 4px}
+.name{font-size:22px;line-height:1.25;margin:0}
+.blk{display:inline-block;background:#fff;color:#000;padding:6px 12px;font-size:20px;text-transform:uppercase;margin:0}
+.dl{margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.slide h2{font-size:24px;margin:8px 0 12px;text-transform:uppercase}
+.slide p{margin:0 0 8px}
+.panel{animation:up .45s ease both}
+.fade{animation:up .5s ease both}
+.blk.rv{animation:wipe .5s ease both}
+.slide{animation:up .35s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.msg{margin:18px 0 0}
+.apr{margin:10px 0 0;color:var(--grey)}
+a.btn{display:block;text-align:center;text-decoration:none;font:900 16px "Arial Black","Segoe UI Black",Impact,Arial,sans-serif;text-transform:uppercase;border:2px solid #fff;padding:13px 18px;background:#000;color:#fff}
+a.btn:hover{background:#fff;color:#000}
+a.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}.panel,.fade,.blk.rv,.slide{animation:none}}
+#grain{z-index:6}
+#intro{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .6s}
+#intro.out{opacity:0;pointer-events:none}
+.ib{max-width:460px;width:100%}.ib p{margin:0 0 8px}
+#i4{font-size:clamp(24px,8vw,40px);margin:16px 0;text-transform:uppercase}
+#skip{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top,0px));padding:8px 12px;font-size:12px}
+#main{transition:opacity .6s}#main.pre{opacity:0;visibility:hidden}
+#cardCv{width:100%;max-width:320px;display:block;margin:12px auto;border:2px solid #fff;background:#000}
+.ctl{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;align-items:center;margin:12px 0;font-size:13px}
+.ctl input[type=range]{margin:0;padding:0;border:0;accent-color:#fff}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14px;color:#fff}
+.chk input{width:auto;margin:0;accent-color:#fff}
+#fileLbl{display:block;text-align:center;border:2px dashed #fff;padding:14px;cursor:pointer}
+#fileLbl input{display:none}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<canvas id="grain" aria-hidden="true"></canvas>
+<div id="intro"><button class="ghost" id="skip">Lewati</button><div class="ib"><p id="i4" class="blk fat hide"></p></div></div>
+<main class="wrap pre" id="main">
+<h1 class="fat">Cek hasil seleksi panitia</h1>
+<p class="sub">Campus Expo 2026. Isi nama dan email sesuai formulir.</p>
+<div class="panel" id="formCard">
+<label for="nama">Nama lengkap</label>
+<input id="nama" autocomplete="name" placeholder="Sesuai formulir">
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="email" placeholder="nama@gmail.com">
+<button class="w" id="cek">Cek hasil</button>
+<div class="res" id="res" aria-live="polite"></div>
+</div>
+<div class="panel hide" id="slideCard"></div>
+<div class="panel hide" id="idCard">
+<h2 class="fat" id="idH" style="margin:0;text-transform:uppercase;font-size:22px"></h2>
+<p class="apr" style="margin:6px 0 0">Catatan: ini ID card apresiasi untukmu.</p>
+<canvas id="cardCv" aria-label="Pratinjau ID card panitia"></canvas>
+<label id="fileLbl">Unggah foto<input type="file" id="file" accept="image/*"></label>
+<div class="chk"><input type="checkbox" id="cRm" checked><label for="cRm" style="margin:0;color:#fff">Hapus latar otomatis</label></div>
+<div class="chk"><input type="checkbox" id="cBw" checked><label for="cBw" style="margin:0;color:#fff">Hitam putih</label></div>
+<div class="ctl"><span>Toleransi latar</span><input type="range" id="sTol" min="10" max="120" value="45">
+<span>Zoom</span><input type="range" id="sZoom" min="100" max="300" value="100">
+<span>Geser kanan-kiri</span><input type="range" id="sX" min="-100" max="100" value="0">
+<span>Geser atas-bawah</span><input type="range" id="sY" min="-100" max="100" value="0">
+<span>Kecerahan</span><input type="range" id="sBr" min="-60" max="60" value="0">
+<span>Kontras</span><input type="range" id="sCt" min="-50" max="50" value="0"></div>
+<p id="hint" style="color:#8c8c8c;margin:0">Tips: pakai foto dengan latar polos. Kalau potongan kurang pas, ubah toleransi latar. Di komputer, foto bisa digeser dengan drag.</p>
+<div class="row"><button id="dlBtn" class="hide">Unduh ID card</button><button class="ghost" id="idBack">Kembali</button></div>
+</div>
+</main>
+<script>
+var DEADLINE="20 Desember";
+var WA="https://chat.whatsapp.com/KzakATyfXqH9sCDIQuQLZb";
+var LIST={"89ea52834707cddc92a9afbee1b2494fff3b0fb9e8fc22b9ecb095a7fd23c1c7": "Koordinator Lapangan", "b0b3de4df31df79e14c141111f01b06d050ae9514a2b2867d59c242b0551673c": "Humas & Sponsorship", "3d63a74ddf21e335f5fa73357f63cdaa8fdfdce47c496a1553e89950455cc4c9": "Koordinator Lapangan", "d2208168b0d56b65552594b1038ae979be7f397a817d59512af7e4ab510237ec": "Acara", "4ef03dc27e0d4144686b10ece6f00e7acb67cc274360858d83e4d666d6555e00": "Publikasi & Dokumentasi (PDD)", "f8b21a11fba4ccc70b0e704762ed7f59d97114b10aed24fe484961c2f25fdf87": "Logistik", "0e92c68f3d40f713237c8dbbca09c8facddac63f1cb65ebf58613b83c341d697": "Logistik", "7de2d86b64031cbd4bd68348de2cab8cc91de965c0b5e986020c08a6c0c74909": "Publikasi & Dokumentasi (PDD)", "6bccc3a2be1967ef61507ffc9835c5b30a8ce5491dc0f641df1e31c9b9827542": "Koordinator Lapangan", "ec60872d9d6c2ff33b183e3446e0f117ab869fcaacfac3909a01f362fc3dc2d8": "Acara", "15c6260d723b4a8fa0e68797ad951542500327cff52b2c11900b7b18637d211e": "Humas & Sponsorship", "28edfa2d1d7aa1f534a2253380b1f047848e49eca979bf06faf5a948a76c10dd": "Acara", "12d087969d25153da5f5d939b3a7651d5ab2c8b7d1ea35baf29f543467cb7362": "Logistik", "9995dc0b4ce914cd1db804e7cf2ec2b20d80491e70c67aaee5f1c894e60bf1ec": "Acara", "ab910c1be0c3a956f76fa5b172cc750101c6c2192d1755ffb659efbbb2b8dd1b": "Logistik", "1ca36d15abb1ceadb2cef83a95c423cc5075576dfa01ed892c972a6e2754e460": "Publikasi & Dokumentasi (PDD)", "599ba25a0d7c7d671bee93172ca7e272fc87f0c0e02e44df9e9436819067ea28": "Humas & Sponsorship"};
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function norm(s){return s.trim().toLowerCase().replace(/\s+/g," ")}
+async function sha(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function typ(el,t,cps){return new Promise(function(ok){el.textContent="";if(RM){el.textContent=t;ok();return}var c=document.createElement("span");c.className="cur";el.appendChild(c);var i=0;var iv=setInterval(function(){el.insertBefore(document.createTextNode(t.charAt(i)),c);i++;if(i>=t.length){clearInterval(iv);c.remove();ok()}},1000/cps)})}
+function mk(tag,cls,parent){var e=document.createElement(tag);if(cls)e.className=cls;parent.appendChild(e);return e}
+var tok=0,res=document.getElementById("res");
+document.getElementById("cek").addEventListener("click",async function(){
+ var my=++tok,n=document.getElementById("nama").value,e=document.getElementById("email").value;
+ res.textContent="";
+ if(!norm(n)||!norm(e)){await typ(mk("p","",res),"Isi nama dan email dulu.",30);return}
+ var hh=await sha(norm(n)+"|"+norm(e));var d=LIST[hh];if(!d){var h2=await sha(norm(n));if(LIST[h2]){hh=h2;d=LIST[h2]}}
+ if(my!==tok)return;
+ if(d){
+  var nm=n.trim().replace(/\s+/g," ");
+  await typ(mk("p","fat",res),"Selamat, kamu diterima.",22);if(my!==tok)return;
+  mk("p","lbl",res).textContent="Nama";
+  await typ(mk("p","name",res),nm,24);if(my!==tok)return;
+  mk("p","lbl",res).textContent="Divisi";
+  var b=mk("p","blk fat rv",res);await typ(b,d,18);if(my!==tok)return;
+  mk("p","lbl",res).textContent="Konfirmasi paling lambat";
+  await typ(mk("p","dl",res),DEADLINE,22);if(my!==tok)return;
+  await typ(mk("p","msg",res),"Selamat bergabung di kepanitiaan Campus Expo 2026! Kami senang kamu menjadi bagian dari tim.",45);if(my!==tok)return;
+   var r=mk("div","row fade",res),bi=mk("button","w",r);bi.textContent="Buat ID card";bi.onclick=function(){openId(nm,d,hh)};
+  mk("p","lbl fade",res).textContent="Grup WhatsApp panitia";
+  var wa=mk("a","btn fade",res);wa.href=WA;wa.target="_blank";wa.rel="noopener noreferrer";wa.textContent="Masuk grup WhatsApp";
+  var r2=mk("div","row fade",res),bt=mk("button","ghost w",r2);bt.textContent="Lihat info penting";bt.onclick=showSlide;
+ }else{
+  await typ(mk("p","fat",res),"Belum ditemukan.",22);if(my!==tok)return;
+  await typ(mk("p","",res),"Periksa lagi penulisan nama dan email, samakan dengan formulir. Terima kasih sudah mendaftar sebagai panitia Campus Expo.",45);
+ }
+});
+var S=[
+ {t:"Konfirmasi",l:["Konfirmasi paling lambat "+DEADLINE+" lewat panitia.","Tanpa konfirmasi, posisimu bisa diberikan ke orang lain."]},
+ {t:"Komitmen",l:["Hadir di rapat rutin sampai hari-H.","Beri kabar lebih awal jika ada kegiatan yang bentrok."]},
+ {t:"Penempatan",l:["Divisi ditentukan dari pilihan, pengalaman, dan kebutuhan panitia.","Penempatan masih bisa disesuaikan koordinator."]}
+];
+var si=0;
+function showSlide(){tok++;document.getElementById("formCard").classList.add("hide");document.getElementById("slideCard").classList.remove("hide");si=0;slide()}
+async function slide(){
+ var c=document.getElementById("slideCard"),s=S[si];c.textContent="";var w=mk("div","slide",c);
+ mk("div","",w).style.color="#8c8c8c";w.firstChild.textContent="Info "+(si+1)+" dari "+S.length;
+ await typ(mk("h2","fat",w),s.t,24);
+ for(var i=0;i<s.l.length;i++){await typ(mk("p","",w),s.l[i],40)}
+ var r=mk("div","row",w);
+ if(si>0){var a=mk("button","ghost",r);a.textContent="Sebelumnya";a.onclick=function(){si--;slide()}}
+ var b=mk("button","",r);
+ if(si<S.length-1){b.textContent="Lanjut";b.onclick=function(){si++;slide()}}
+ else{b.textContent="Selesai";b.onclick=thanks}
+}
+async function thanks(){
+ var c=document.getElementById("slideCard"),my=++tok,rn=document.getElementById("rain");c.textContent="";var w=mk("div","slide",c);rn.style.opacity=".9";
+ var h=mk("p","blk fat rv",w);await typ(h,"Terima kasih",18);if(my!==tok)return;
+ await typ(mk("p","msg",w),"Kami mengapresiasi waktu dan semangatmu untuk Campus Expo 2026.",40);if(my!==tok)return;
+ await typ(mk("p","apr",w),"Sampai jumpa di kepanitiaan.",40);if(my!==tok)return;
+ var r=mk("div","row fade",w),b=mk("button","",r);b.textContent="Kembali ke kartu";
+ b.onclick=function(){rn.style.opacity=".5";c.classList.add("hide");document.getElementById("formCard").classList.remove("hide")}}
+/* hujan matriks */
+(function(){
+ var cv=document.getElementById("rain"),x=cv.getContext("2d"),G="01ABCDEFGHJKLMNPRSTUVWXYZ0123456789",cs=16,cols,dr;
+ function init(){cv.width=innerWidth;cv.height=innerHeight;cols=Math.ceil(cv.width/cs);dr=[];for(var i=0;i<cols;i++)dr.push({y:Math.random()*-60,v:.25+Math.random()*.6,l:8+Math.random()*18})}
+ init();addEventListener("resize",init);
+ function f(){x.fillStyle="#000";x.fillRect(0,0,cv.width,cv.height);x.font=cs+"px 'Courier New',monospace";
+  for(var i=0;i<cols;i++){var d=dr[i];for(var k=0;k<d.l;k++){var yy=(d.y-k)*cs;if(yy<-cs||yy>cv.height)continue;
+   x.fillStyle=k==0?"#fff":"rgba(160,160,160,"+(1-k/d.l)*.7+")";x.fillText(G.charAt(Math.floor(Math.random()*G.length)),i*cs,yy)}
+   d.y+=d.v;if((d.y-d.l)*cs>cv.height){d.y=Math.random()*-20;d.v=.25+Math.random()*.6}}
+  if(!RM)requestAnimationFrame(f)}
+ f();
+})();
+/* grain film */
+(function(){
+ var c=document.getElementById("grain"),x=c.getContext("2d");c.width=c.height=160;var im=x.createImageData(160,160),last=0;
+ function f(t){if(t-last>80){last=t;for(var i=0;i<im.data.length;i+=4){var v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}x.putImageData(im,0,0)}if(!RM)requestAnimationFrame(f)}
+ requestAnimationFrame(f);
+})();
+
+function sleep(ms){return new Promise(function(r){setTimeout(r,skipped?0:ms)})}
+var skipped=false;
+function endIntro(){document.getElementById("intro").classList.add("out");document.getElementById("main").classList.remove("pre");document.getElementById("rain").style.opacity=".5"}
+document.getElementById("skip").onclick=function(){skipped=true;endIntro()};
+(async function(){var g=function(i){return document.getElementById(i)};g("rain").style.opacity=".9";
+ g("i4").classList.remove("hide");await typ(g("i4"),"Campus Expo 2026",14);if(skipped)return;await sleep(1000);endIntro()})();
+/* ID card */
+var FATF='"Arial Black","Segoe UI Black",Impact,Arial,sans-serif',MONO='"Courier New",monospace';
+var CV=document.getElementById("cardCv"),cx=CV.getContext("2d"),W=540,H=860,FR={x:70,y:150,w:400,h:470};
+CV.width=W;CV.height=H;
+var ID={name:"",div:"",hh:"0000000000"},src=null,P=null,st={rm:true,bw:true,tol:45,zoom:100,ox:0,oy:0,br:0,ct:0},dl=null,bt2=0;
+function gi(i){return document.getElementById(i)}
+function openId(nm,d,hh){ID={name:nm,div:d,hh:hh};gi("formCard").classList.add("hide");gi("idCard").classList.remove("hide");typ(gi("idH"),"ID card panitia",24);draw()}
+gi("idBack").onclick=function(){gi("idCard").classList.add("hide");gi("formCard").classList.remove("hide")};
+function later(){clearTimeout(bt2);bt2=setTimeout(build,140)}
+[["sTol","tol",1],["sZoom","zoom",0],["sX","ox",0],["sY","oy",0],["sBr","br",1],["sCt","ct",1]].forEach(function(a){gi(a[0]).oninput=function(){st[a[1]]=+this.value;a[2]?later():draw()}});
+gi("cRm").onchange=function(){st.rm=this.checked;build()};gi("cBw").onchange=function(){st.bw=this.checked;build()};
+gi("file").onchange=function(){var f=this.files[0];if(!f)return;var u=URL.createObjectURL(f),im=new Image();im.onload=function(){src=im;build();URL.revokeObjectURL(u)};im.src=u};
+function blur(a,w,h){var o=new Uint8Array(a),y,x;for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){var i=y*w+x;o[i]=(a[i-w-1]+a[i-w]+a[i-w+1]+a[i-1]+a[i]+a[i+1]+a[i+w-1]+a[i+w]+a[i+w+1])/9}return o}
+function build(){if(!src)return;var k=Math.min(1,600/Math.max(src.width,src.height)),w=Math.round(src.width*k),h=Math.round(src.height*k),c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.drawImage(src,0,0,w,h);var im=x.getImageData(0,0,w,h),d=im.data,i,n=w*h;
+ if(st.rm){var cs=[],N=12,t,q;function pt(px,py){q=(py*w+px)*4;cs.push([d[q],d[q+1],d[q+2]])}
+  for(i=0;i<N;i++){t=i/N;pt(Math.floor(t*(w-1)),0);pt(Math.floor(t*(w-1)),h-1);pt(0,Math.floor(t*(h-1)));pt(w-1,Math.floor(t*(h-1)))}
+  var T=st.tol*st.tol;function isBg(p){var r=d[p*4],g=d[p*4+1],b=d[p*4+2];for(var j=0;j<cs.length;j++){var a=r-cs[j][0],e=g-cs[j][1],f=b-cs[j][2];if(a*a+e*e+f*f<T)return true}return false}
+  var m=new Uint8Array(n),stk=[],xx,yy;function tryp(p){if(!m[p]&&isBg(p)){m[p]=1;stk.push(p)}}
+  for(xx=0;xx<w;xx++){tryp(xx);tryp((h-1)*w+xx)}for(yy=0;yy<h;yy++){tryp(yy*w);tryp(yy*w+w-1)}
+  while(stk.length){var p=stk.pop(),px=p%w;if(px>0)tryp(p-1);if(px<w-1)tryp(p+1);if(p>=w)tryp(p-w);if(p<n-w)tryp(p+w)}
+  var al=new Uint8Array(n);for(i=0;i<n;i++)al[i]=m[i]?0:255;al=blur(blur(al,w,h),w,h);for(i=0;i<n;i++)d[i*4+3]=al[i]}
+ var f=(259*(st.ct*2.55+255))/(255*(259-st.ct*2.55));
+ for(i=0;i<n;i++){var r=d[i*4],g=d[i*4+1],b=d[i*4+2];if(st.bw){r=g=b=.299*r+.587*g+.114*b}
+  r=f*(r+st.br*2.55-128)+128;g=f*(g+st.br*2.55-128)+128;b=f*(b+st.br*2.55-128)+128;d[i*4]=r;d[i*4+1]=g;d[i*4+2]=b}
+ x.putImageData(im,0,0);P=c;draw()}
+function rngf(sd){var s=sd>>>0||1;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function lines(t,mw,size){cx.font="900 "+size+"px "+FATF;var ws=t.split(" "),ls=[],cur="";ws.forEach(function(w){var tt=cur?cur+" "+w:w;if(cx.measureText(tt).width>mw&&cur){ls.push(cur);cur=w}else cur=tt});ls.push(cur);return ls}
+function draw(){var r=rngf(parseInt(ID.hh.slice(0,8),16)),i;cx.fillStyle="#000";cx.fillRect(0,0,W,H);
+ cx.font="16px "+MONO;var G="01ABCDEFGHJKLMNPRSTUVWXYZ23456789";for(i=0;i<300;i++){cx.fillStyle="rgba(255,255,255,"+(.05+r()*.13)+")";cx.fillText(G.charAt(Math.floor(r()*G.length)),r()*W,r()*H)}
+ cx.fillStyle="#fff";cx.fillRect(16,16,508,92);cx.fillStyle="#000";cx.font="900 40px "+FATF;cx.textBaseline="alphabetic";cx.fillText("CAMPUS EXPO",36,64);cx.font="18px "+MONO;cx.fillText("2026  ID CARD APRESIASI",36,92);
+ cx.strokeStyle="#fff";cx.lineWidth=4;cx.strokeRect(18,18,504,824);
+ cx.save();cx.beginPath();cx.rect(FR.x,FR.y,FR.w,FR.h);cx.clip();cx.fillStyle="#0c0c0c";cx.fillRect(FR.x,FR.y,FR.w,FR.h);
+ cx.font="14px "+MONO;for(i=0;i<160;i++){cx.fillStyle="rgba(255,255,255,"+(.05+r()*.12)+")";cx.fillText(G.charAt(Math.floor(r()*G.length)),FR.x+r()*FR.w,FR.y+r()*FR.h)}
+ if(P){var sc=Math.max(FR.w/P.width,FR.h/P.height)*st.zoom/100,dw=P.width*sc,dh=P.height*sc;cx.drawImage(P,FR.x+(FR.w-dw)/2+st.ox/100*FR.w/2,FR.y+(FR.h-dh)/2+st.oy/100*FR.h/2,dw,dh)}
+ else{cx.fillStyle="#8c8c8c";cx.font="18px "+MONO;cx.textAlign="center";cx.fillText("[ unggah foto ]",FR.x+FR.w/2,FR.y+FR.h/2);cx.textAlign="left"}
+ cx.restore();cx.strokeStyle="#fff";cx.lineWidth=4;cx.strokeRect(FR.x,FR.y,FR.w,FR.h);
+ var sz=36,ls=lines(ID.name.toUpperCase(),420,sz);if(ls.length>2){sz=26;ls=lines(ID.name.toUpperCase(),420,sz)}
+ cx.fillStyle="#fff";cx.font="900 "+sz+"px "+FATF;var y=FR.y+FR.h+50;ls.slice(0,3).forEach(function(l){cx.fillText(l,60,y);y+=sz+6});
+ cx.font="900 24px "+FATF;var dv=ID.div.toUpperCase(),tw=cx.measureText(dv).width;y+=6;cx.fillStyle="#fff";cx.fillRect(60,y-26,tw+24,40);cx.fillStyle="#000";cx.fillText(dv,72,y+4);
+ cx.fillStyle="#8c8c8c";cx.font="16px "+MONO;cx.fillText("ID CE26-"+ID.hh.slice(0,6).toUpperCase(),60,y+44);
+ var bx=60,bi;cx.fillStyle="#fff";for(i=0;i<40&&bx<470;i++){bi=parseInt(ID.hh.charAt(i)||"0",16)||1;var bw=2+bi%4;cx.fillRect(bx,790,bw,34);bx+=bw+3}}
+CV.addEventListener("pointermove",function(e){if(e.pointerType==="touch"||!(e.buttons&1))return;var k=W/CV.getBoundingClientRect().width;st.ox=Math.max(-100,Math.min(100,st.ox+e.movementX*k/FR.w*200));st.oy=Math.max(-100,Math.min(100,st.oy+e.movementY*k/FR.h*200));gi("sX").value=st.ox;gi("sY").value=st.oy;draw()});
+gi("dlBtn").classList.remove("hide");gi("dlBtn").onclick=function(){CV.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ID-Card-CampusExpo2026.png";document.body.appendChild(a);a.click();a.remove()},"image/png")};
+</script>
+</body>
+</html>
